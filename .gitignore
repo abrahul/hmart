@@ -1,7 +1,11 @@
 node_modules/
 .next/
 out/
+dist/
+.vercel/
+.sanity/
 .DS_Store
 *.log
+*.tsbuildinfo
 .env*
 !.env.example

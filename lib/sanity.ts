@@ -1,0 +1,60 @@
+import {createClient} from 'next-sanity'
+import {fallbackData} from './fallback-data'
+import type {SiteData} from './types'
+
+export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2026-11-30'
+export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
+export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || ''
+export const sanityConfigured = /^[a-z0-9-]+$/.test(projectId) && projectId !== 'your-project-id'
+
+export const sanityClient = createClient({
+  projectId: projectId || 'placeholder',
+  dataset,
+  apiVersion,
+  useCdn: !process.env.SANITY_API_READ_TOKEN,
+  token: process.env.SANITY_API_READ_TOKEN || undefined,
+  perspective: 'published',
+})
+
+const imageProjection = `{alt,credit,"url":asset->url,"width":asset->metadata.dimensions.width,"height":asset->metadata.dimensions.height}`
+const query = `{
+  "settings": *[_type == "siteSettings"][0]{businessName,logo${imageProjection},phone,phoneHref,whatsapp,email,address,mapUrl,socialLinks},
+  "pages": *[_type == "pageContent"]{pageId,eyebrow,heading,description,image${imageProjection},primaryButton,secondaryButton,sections[]{_key,key,eyebrow,heading,description,buttonLabel,buttonHref,hidden},seoTitle,seoDescription,seoImage${imageProjection}},
+  "roofing": *[_type == "roofingProduct" && hidden != true] | order(order asc){_id,"id":slug.current,name,group,description,image${imageProjection},order,sourcePath},
+  "construction": *[_type == "constructionProduct" && hidden != true] | order(order asc){_id,"id":slug.current,name,description,image${imageProjection},order,sourcePath},
+  "services": *[_type == "service" && hidden != true] | order(order asc){_id,"id":slug.current,name,description,image${imageProjection},order},
+  "gallery": *[_type == "galleryImage" && hidden != true] | order(order asc){_id,title,placement,image${imageProjection},caption,order},
+  "posts": *[_type == "blogPost" && hidden != true] | order(publishedAt desc){_id,title,"slug":slug.current,excerpt,image${imageProjection},author,publishedAt,body,seoTitle,seoDescription}
+}`
+
+export async function getSiteData(): Promise<SiteData> {
+  if (!sanityConfigured) return fallbackData
+  try {
+    const result = await sanityClient.fetch<{
+      settings: SiteData['settings'] | null
+      pages: SiteData['pages'][string][]
+      roofing: SiteData['roofing']
+      construction: SiteData['construction']
+      services: SiteData['services']
+      gallery: SiteData['gallery']
+      posts: SiteData['posts']
+    }>(query, {}, {next: {revalidate: 3600, tags: ['sanity-content']}})
+
+    const hasCmsContent = Boolean(result.settings || result.pages?.length || result.roofing?.length || result.construction?.length || result.services?.length)
+    if (!hasCmsContent) return fallbackData
+    const pages = {...fallbackData.pages}
+    for (const page of result.pages || []) if (page?.pageId) pages[page.pageId] = {...pages[page.pageId], ...page}
+    return {
+      settings: result.settings ? {...fallbackData.settings, ...result.settings} : fallbackData.settings,
+      pages,
+      roofing: result.roofing || [],
+      construction: result.construction || [],
+      services: result.services || [],
+      gallery: result.gallery || [],
+      posts: result.posts || [],
+    }
+  } catch (error) {
+    console.error('Sanity query failed; rendering the migrated fallback content.', error)
+    return fallbackData
+  }
+}
