@@ -4,8 +4,8 @@ export const site = {
   phoneHref: "+917994440164",
   whatsapp: "917994440164",
   email: "hmartbuildingsolutions@gmail.com",
-  address: "Mangalapuram, Thonnakkal, Thiruvananthapuram, Kerala 695317",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Mangalapuram%2C%20Thonnakkal%2C%20Thiruvananthapuram%2C%20Kerala%20695317",
+  address: "Mangalapuram, Thiruvananthapuram, Kerala 695317",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Mangalapuram%2C%20Thiruvananthapuram%2C%20Kerala%20695317",
   sourceUrl: "https://www.hmartbs.com"
 };
 

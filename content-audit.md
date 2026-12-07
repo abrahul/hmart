@@ -8,7 +8,7 @@ Scope: the seven public routes requested for migration.
 
 - Header: HMART logo, a `Call` action, and navigation to Home, Roofing Materials, Construction Materials, Services, Contact us, About Us and Blog.
 - Footer on every page: address block, phone, email, repeated seven-page navigation, `Follow us` heading with a graphic but no clearly exposed social profile link, HMART name, copyright and `/sitemap.xml` link.
-- Source contact data is inconsistently formatted. The replacement normalises it to: **Mangalapuram, Thonnakkal, Thiruvananthapuram, Kerala 695317**; **+91 79944 40164**; **hmartbuildingsolutions@gmail.com**.
+- Source contact data is inconsistently formatted. The replacement normalises it to: **Mangalapuram, Thiruvananthapuram, Kerala 695317**; **+91 79944 40164**; **hmartbuildingsolutions@gmail.com**.
 - Source page titles are present on all seven pages. Only Roofing Materials exposes a non-empty meta description in the fetched HTML. All pages reuse the same uploaded logo as their Open Graph image.
 
 ## Page-by-page inventory
@@ -73,7 +73,7 @@ Metadata: title present; no non-empty source meta description found; shared logo
 
 Source: <https://www.hmartbs.com/contact-us>
 
-1. Address block: HMART Building Solutions, Mangalapuram, Thonnakkal, “Triavndrum”, India. The main block omits the postal code.
+1. Address block: HMART Building Solutions, Mangalapuram, “Triavndrum”, India. The main block omits the postal code.
 2. Phone: `917994440164` without international formatting.
 3. Email: `hmartbuildingsolutions@gmail.com`.
 4. Footer repeats the address and adds `695317`.
