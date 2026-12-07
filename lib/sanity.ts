@@ -44,13 +44,17 @@ export async function getSiteData(): Promise<SiteData> {
     if (!hasCmsContent) return fallbackData
     const pages = {...fallbackData.pages}
     for (const page of result.pages || []) if (page?.pageId) pages[page.pageId] = {...pages[page.pageId], ...page}
+    const publishedGallery = result.gallery || []
+    const gallery = publishedGallery.length >= 6
+      ? publishedGallery
+      : [...publishedGallery, ...fallbackData.gallery.filter(item => !publishedGallery.some(published => published._id === item._id))].slice(0, 6)
     return {
       settings: result.settings ? {...fallbackData.settings, ...result.settings} : fallbackData.settings,
       pages,
       roofing: result.roofing || [],
       construction: result.construction || [],
       services: result.services || [],
-      gallery: result.gallery || [],
+      gallery,
       posts: result.posts || [],
     }
   } catch (error) {

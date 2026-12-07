@@ -44,8 +44,12 @@ export const fallbackData: SiteData = {
   settings: {businessName: site.name, phone: site.phone, phoneHref: site.phoneHref, whatsapp: site.whatsapp, email: site.email},
   pages, roofing, construction, services: serviceItems,
   gallery: [
-    {_id: 'gallery-home-support', title: 'Home service preview', placement: 'Home', order: 0, image: {url: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=82', alt: 'Illustrative construction work', credit: 'Illustrative stock photography'}},
-    {_id: 'gallery-services-process', title: 'Services process', placement: 'Services', order: 1, image: {url: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1400&q=82', alt: 'Illustrative construction professional reviewing work', credit: 'Illustrative stock photography'}},
+    {_id: 'gallery-home-support', title: 'Construction work placeholder', placement: 'Home', caption: 'Temporary gallery placeholder for construction work.', order: 0, image: {url: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=82', alt: 'Illustrative construction work', credit: 'Temporary stock placeholder'}},
+    {_id: 'gallery-services-process', title: 'Site review placeholder', placement: 'Services', caption: 'Temporary gallery placeholder for site review and project support.', order: 1, image: {url: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1400&q=82', alt: 'Illustrative construction professional reviewing work', credit: 'Temporary stock placeholder'}},
+    {_id: 'gallery-placeholder-roofing', title: 'Roofing material placeholder', placement: 'Gallery', caption: 'Temporary gallery placeholder for roofing materials.', order: 2, image: {url: '/assets/products/roofing-shingles.jpg', alt: 'Roofing shingles material sample', credit: 'Temporary product placeholder'}},
+    {_id: 'gallery-placeholder-cladding', title: 'Cladding placeholder', placement: 'Gallery', caption: 'Temporary gallery placeholder for exterior cladding.', order: 3, image: {url: '/assets/products/roofing-cladding.jpg', alt: 'Exterior cladding material sample', credit: 'Temporary product placeholder'}},
+    {_id: 'gallery-placeholder-stone-coated', title: 'Stone-coated roofing placeholder', placement: 'Gallery', caption: 'Temporary gallery placeholder for stone-coated roofing.', order: 4, image: {url: '/assets/products/roofing-stone-coated.jpg', alt: 'Stone-coated roofing material sample', credit: 'Temporary product placeholder'}},
+    {_id: 'gallery-placeholder-masonry', title: 'Masonry placeholder', placement: 'Gallery', caption: 'Temporary gallery placeholder for construction materials.', order: 5, image: {url: '/assets/products/construction-aac-bricks.jpg', alt: 'AAC brick construction material sample', credit: 'Temporary product placeholder'}},
   ],
   posts: [],
 }
