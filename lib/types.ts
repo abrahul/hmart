@@ -1,7 +1,7 @@
 export type CmsImage = {url?: string; alt?: string; credit?: string; width?: number; height?: number}
 export type SiteSettings = {
   businessName: string; logo?: CmsImage; phone: string; phoneHref: string; whatsapp: string;
-  email: string; address: string; mapUrl: string; socialLinks?: {label: string; url: string}[]
+  email: string; socialLinks?: {label: string; url: string}[]
 }
 export type PageSection = {_key?: string; key: string; eyebrow?: string; heading?: string; description?: string; buttonLabel?: string; buttonHref?: string; hidden?: boolean}
 export type PageContent = {

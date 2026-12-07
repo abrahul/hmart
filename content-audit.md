@@ -8,7 +8,7 @@ Scope: the seven public routes requested for migration.
 
 - Header: HMART logo, a `Call` action, and navigation to Home, Roofing Materials, Construction Materials, Services, Contact us, About Us and Blog.
 - Footer on every page: address block, phone, email, repeated seven-page navigation, `Follow us` heading with a graphic but no clearly exposed social profile link, HMART name, copyright and `/sitemap.xml` link.
-- Source contact data is inconsistently formatted. The replacement normalises it to: **Mangalapuram, Thiruvananthapuram, Kerala 695317**; **+91 79944 40164**; **hmartbuildingsolutions@gmail.com**.
+- The replacement identifies HMART only as **Based in Kerala** and does not publish a street address; contact remains available by phone and email.
 - Source page titles are present on all seven pages. Only Roofing Materials exposes a non-empty meta description in the fetched HTML. All pages reuse the same uploaded logo as their Open Graph image.
 
 ## Page-by-page inventory
@@ -73,10 +73,10 @@ Metadata: title present; no non-empty source meta description found; shared logo
 
 Source: <https://www.hmartbs.com/contact-us>
 
-1. Address block: HMART Building Solutions, Mangalapuram, “Triavndrum”, India. The main block omits the postal code.
+1. The replacement does not publish the source street address and identifies HMART only as based in Kerala.
 2. Phone: `917994440164` without international formatting.
 3. Email: `hmartbuildingsolutions@gmail.com`.
-4. Footer repeats the address and adds `695317`.
+4. The replacement footer displays only `Based in Kerala`.
 5. No enquiry form or map link is present on the source page.
 
 Metadata: title present; no non-empty source meta description found; shared logo Open Graph image.
@@ -207,7 +207,7 @@ The ten source uploads are migrated locally under `assets/products/` in the same
 3. `PUFF` should be `PUF`.
 4. `PLANING AND DOCUMENTATIONS` should be `Planning & Documentation`.
 5. `WATER PROOFING` is standardised to `Waterproofing`.
-6. `Triavndrum` is corrected to `Thiruvananthapuram`; `695317` is restored consistently.
+6. The source street address is intentionally omitted; public location copy is limited to `Based in Kerala`.
 7. Source title has a double space in `Roofing  Materials`.
 8. “what we deal..” has inconsistent capitalisation/punctuation.
 9. Home-only categories have no dedicated product copy or images. They are retained in an explicitly labelled additional-category section rather than silently discarded.
