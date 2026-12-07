@@ -4,6 +4,10 @@ export const site = {
   phoneHref: "+917994440164",
   whatsapp: "917994440164",
   email: "hmartbuildingsolutions@gmail.com",
+  socialLinks: [
+    {label: "Instagram", url: "https://www.instagram.com/hmart_building_solutions/"},
+    {label: "Facebook", url: "https://www.facebook.com/profile.php?id=61576185532304"}
+  ],
   sourceUrl: "https://www.hmartbs.com"
 };
 

@@ -48,8 +48,11 @@ export async function getSiteData(): Promise<SiteData> {
     const gallery = publishedGallery.length >= 6
       ? publishedGallery
       : [...publishedGallery, ...fallbackData.gallery.filter(item => !publishedGallery.some(published => published._id === item._id))].slice(0, 6)
+    const settings = result.settings
+      ? {...fallbackData.settings, ...result.settings, socialLinks: result.settings.socialLinks?.length ? result.settings.socialLinks : fallbackData.settings.socialLinks}
+      : fallbackData.settings
     return {
-      settings: result.settings ? {...fallbackData.settings, ...result.settings} : fallbackData.settings,
+      settings,
       pages,
       roofing: result.roofing || [],
       construction: result.construction || [],

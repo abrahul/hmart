@@ -41,7 +41,7 @@ const heroImages: Record<string, {url: string; alt: string; filename: string}> =
 
 console.log('Uploading the transparent HMART logo…')
 const logoAsset = await uploadLocal('/assets/hmart-logo-source.png', 'hmart-logo-source.png')
-await client.createOrReplace({_id: 'siteSettings', _type: 'siteSettings', ...fallbackData.settings, logo: imageValue(logoAsset, 'HMART Building Solutions logo', 'Original HMART logo'), socialLinks: []})
+await client.createOrReplace({_id: 'siteSettings', _type: 'siteSettings', ...fallbackData.settings, logo: imageValue(logoAsset, 'HMART Building Solutions logo', 'Original HMART logo')})
 
 console.log('Migrating page copy and SEO…')
 for (const page of Object.values(fallbackData.pages)) {
