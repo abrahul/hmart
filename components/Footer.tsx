@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type {SiteSettings} from '@/lib/types'
 
-const navigation = [['Home', '/'], ['Roofing', '/roofing-materials'], ['Construction', '/construction-materials'], ['Services', '/services'], ['About', '/about-us'], ['Blog', '/blog'], ['Contact', '/contact-us']]
+const navigation = [['Home', '/'], ['Roofing', '/roofing-materials'], ['Construction', '/construction-materials'], ['Services', '/services'], ['Gallery', '/gallery'], ['About', '/about-us'], ['Blog', '/blog'], ['Contact', '/contact-us']]
 
 export function Footer({settings}: {settings: SiteSettings}) {
   return <>

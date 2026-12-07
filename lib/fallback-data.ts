@@ -36,6 +36,7 @@ const pages: Record<string, PageContent> = {
     {_key: 'about-mission', key: 'mission', eyebrow: 'Mission', heading: 'Dependable materials. Informed support.', description: company.mission},
     {_key: 'about-vision', key: 'vision', eyebrow: 'Vision', heading: 'A trusted source for considered building.', description: company.vision},
   ]},
+  gallery: {pageId: 'gallery', eyebrow: 'HMART gallery', heading: 'Materials, details and work in view.', description: 'A visual collection of materials, site work and project details published by HMART.', seoTitle: 'Project Gallery | HMART Building Solutions', seoDescription: 'Explore HMART Building Solutions project, material and site-work imagery from across Kerala.'},
   blog: {pageId: 'blog', eyebrow: 'HMART Journal', heading: 'Practical material guidance, coming soon.', description: 'The source Blog contains no published posts. This page is ready to support verified roofing, cladding and construction guidance when HMART provides it.', seoTitle: 'HMART Journal | Building Material Guides', seoDescription: 'The HMART journal is ready for future roofing, cladding and construction-material guidance. No articles are currently published.'},
 }
 

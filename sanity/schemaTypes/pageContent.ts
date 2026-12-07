@@ -6,7 +6,7 @@ export const pageContent = defineType({
   fields: [
     defineField({name: 'pageId', title: 'Page', type: 'string', readOnly: true, validation: (r) => r.required(), options: {list: [
       {title: 'Home', value: 'home'}, {title: 'Roofing Materials', value: 'roofing'}, {title: 'Construction Materials', value: 'construction'},
-      {title: 'Services', value: 'services'}, {title: 'Contact Us', value: 'contact'}, {title: 'About Us', value: 'about'}, {title: 'Blog', value: 'blog'},
+      {title: 'Services', value: 'services'}, {title: 'Gallery', value: 'gallery'}, {title: 'Contact Us', value: 'contact'}, {title: 'About Us', value: 'about'}, {title: 'Blog', value: 'blog'},
     ]}}),
     defineField({name: 'eyebrow', title: 'Page eyebrow', type: 'string'}),
     defineField({name: 'heading', title: 'Main heading', type: 'string', validation: (r) => r.required()}),

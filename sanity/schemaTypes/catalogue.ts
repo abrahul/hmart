@@ -44,7 +44,7 @@ export const galleryImage = defineType({
     defineField({name: 'title', title: 'Internal title', type: 'string', validation: (r) => r.required()}),
     imageWithAlt,
     defineField({name: 'caption', title: 'Public caption', type: 'string'}),
-    defineField({name: 'placement', title: 'Page placement', type: 'string', options: {list: ['Home', 'Roofing', 'Construction', 'Services', 'About', 'Contact']}, validation: (r) => r.required()}),
+    defineField({name: 'placement', title: 'Page placement', type: 'string', options: {list: ['Home', 'Roofing', 'Construction', 'Services', 'Gallery', 'About', 'Contact']}, validation: (r) => r.required()}),
     orderField, hiddenField,
   ],
   preview: {select: {title: 'title', subtitle: 'placement', media: 'image'}},

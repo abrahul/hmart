@@ -4,7 +4,7 @@ import {resolve} from 'node:path'
 import puppeteer from 'puppeteer-core'
 
 const base = process.env.PREVIEW_URL || 'http://localhost:3000'
-const routes = ['/', '/roofing-materials', '/construction-materials', '/services', '/contact-us', '/about-us', '/blog']
+const routes = ['/', '/roofing-materials', '/construction-materials', '/services', '/gallery', '/contact-us', '/about-us', '/blog']
 const output = new URL('../.next/verification/', import.meta.url)
 await mkdir(output, {recursive: true})
 const userDataDir = resolve(tmpdir(), `hmart-puppeteer-${process.pid}-${Date.now()}`)
@@ -13,6 +13,7 @@ const browser = await puppeteer.launch({headless: true, userDataDir, executableP
 
 async function audit(viewport, label) {
   const page = await browser.newPage()
+  await page.setCacheEnabled(false)
   await page.setViewport(viewport)
   const errors = []
   page.on('pageerror', error => errors.push(error.message))

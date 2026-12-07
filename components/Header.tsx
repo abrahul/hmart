@@ -8,7 +8,7 @@ import type {SiteSettings} from '@/lib/types'
 
 const navigation = [
   ['Home', '/'], ['Roofing', '/roofing-materials'], ['Construction', '/construction-materials'],
-  ['Services', '/services'], ['About', '/about-us'], ['Blog', '/blog'], ['Contact', '/contact-us'],
+  ['Services', '/services'], ['Gallery', '/gallery'], ['About', '/about-us'], ['Blog', '/blog'], ['Contact', '/contact-us'],
 ]
 
 export function Header({settings}: {settings: SiteSettings}) {
