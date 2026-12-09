@@ -11,7 +11,9 @@ export const sanityClient = createClient({
   projectId: projectId || 'placeholder',
   dataset,
   apiVersion,
-  useCdn: !process.env.SANITY_API_READ_TOKEN,
+  // Next.js owns the one-hour cache below. Reading from the Content Lake API
+  // avoids repopulating that cache with an older CDN response after a webhook.
+  useCdn: false,
   token: process.env.SANITY_API_READ_TOKEN || undefined,
   perspective: 'published',
 })

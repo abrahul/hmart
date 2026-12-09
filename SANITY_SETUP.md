@@ -61,7 +61,9 @@ In **Sanity Manage > API > Webhooks**, create a webhook with:
 
 This uses one of the two GROQ-powered webhooks included with the Free plan. No second webhook is required for this website.
 
-The endpoint verifies Sanity's cryptographic signature against the raw request body. Missing, malformed or forged signatures return `401`; if no secret is configured the endpoint returns `503`. A valid event invalidates the shared Sanity cache tag and all seven public routes. A one-hour ISR fallback is also configured in case a webhook delivery is delayed.
+The endpoint verifies Sanity's cryptographic signature against the raw request body. Missing, malformed or forged signatures return `401`; if no secret is configured the endpoint returns `503`. A valid event immediately expires the shared Sanity cache and invalidates the root site layout, which covers every public route (including Gallery and individual blog posts). The next visitor waits for fresh published content from the Content Lake API. A one-hour ISR fallback is also configured in case a webhook delivery is delayed.
+
+After publishing a test change, open the webhook's **Attempts log** from its three-dot menu in Sanity Manage. The latest delivery must return `200` with `"ok": true`. A `401` means the webhook secret differs from Vercel's `SANITY_REVALIDATE_SECRET`; a `503` means that variable is missing from the Production environment. After changing a Vercel environment variable, redeploy the Production deployment because environment changes do not alter an already-built deployment.
 
 ## 6. Verify the full publish workflow
 
