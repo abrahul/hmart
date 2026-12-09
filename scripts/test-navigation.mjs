@@ -7,10 +7,18 @@ const browser = await puppeteer.launch({
 })
 
 const page = await browser.newPage()
+page.setDefaultTimeout(8000)
+await page.setRequestInterception(true)
+page.on('request', request => {
+  const url = new URL(request.url())
+  if (url.hostname === 'localhost') request.continue()
+  else request.abort()
+})
 await page.goto('http://localhost:3478', {waitUntil: 'domcontentloaded'})
 await page.waitForSelector('a[href="/services"]')
 
 for (const path of ['/services', '/gallery', '/construction-materials']) {
+  console.log(`Navigating to ${path}`)
   await page.click(`a[href="${path}"]`)
   await page.waitForFunction(expected => location.pathname === expected, {}, path)
   await new Promise(resolve => setTimeout(resolve, 500))
