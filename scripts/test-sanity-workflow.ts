@@ -29,9 +29,10 @@ async function publishedDescription() {
   return client.fetch<string | null>('*[_type == "service" && _id == $id][0].description', {id})
 }
 
+async function main() {
 try {
   console.log('1/5 Uploading a test service photo and creating a Studio draft…')
-  const asset = await client.assets.upload('image', createReadStream(resolve(import.meta.dirname, '../public/assets/products/roofing-cladding.jpg')), {filename: 'cms-workflow-test.jpg'})
+  const asset = await client.assets.upload('image', createReadStream(resolve(process.cwd(), 'public/assets/products/roofing-cladding.jpg')), {filename: 'cms-workflow-test.jpg'})
   assetId = asset._id
   const baseDocument = {_type: 'service', name: title, slug: {_type: 'slug', current: 'cms-workflow-verification'}, description: 'Initial workflow verification copy.', image: {_type: 'image', asset: {_type: 'reference', _ref: asset._id}, alt: 'Temporary cladding image used to verify the CMS workflow', credit: 'Workflow test image'}, order: 999, hidden: false}
   await client.createOrReplace({_id: draftId, ...baseDocument})
@@ -61,3 +62,9 @@ try {
   await client.delete(id).catch(() => undefined)
   if (assetId) await client.delete(assetId).catch(() => undefined)
 }
+}
+
+main().catch((error) => {
+  console.error('Sanity workflow verification failed.', error)
+  process.exitCode = 1
+})

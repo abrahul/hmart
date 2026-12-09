@@ -13,7 +13,7 @@ if (!projectId || projectId === 'your-project-id' || !token) {
 }
 
 const client = createClient({projectId, dataset, apiVersion, token, useCdn: false})
-const root = resolve(import.meta.dirname, '..')
+const root = resolve(process.cwd())
 
 async function uploadLocal(publicPath: string, filename: string) {
   const path = resolve(root, 'public', publicPath.replace(/^\//, ''))
@@ -39,6 +39,7 @@ const heroImages: Record<string, {url: string; alt: string; filename: string}> =
   about: {url: 'https://images.unsplash.com/photo-1694521787673-28cbd8830ea5?auto=format&fit=crop&w=1800&q=84', alt: 'Illustrative modern architectural exterior', filename: 'illustrative-about.jpg'},
 }
 
+async function main() {
 console.log('Uploading the transparent HMART logo…')
 const logoAsset = await uploadLocal('/assets/hmart-logo-source.png', 'hmart-logo-source.png')
 await client.createOrReplace({_id: 'siteSettings', _type: 'siteSettings', ...fallbackData.settings, logo: imageValue(logoAsset, 'HMART Building Solutions logo', 'Original HMART logo')})
@@ -81,3 +82,9 @@ for (const [order, item] of gallery.entries()) {
 }
 
 console.log('Sanity migration complete. No blog posts were created because the source blog is empty.')
+}
+
+main().catch((error) => {
+  console.error('Sanity migration failed.', error)
+  process.exitCode = 1
+})

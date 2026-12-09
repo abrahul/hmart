@@ -11,8 +11,8 @@
     "verify:site": "node scripts/verify-site.mjs",
     "studio": "sanity dev",
     "studio:deploy": "sanity deploy",
-    "sanity:seed": "tsx scripts/seed-sanity.ts",
-    "sanity:test-workflow": "tsx scripts/test-sanity-workflow.ts"
+    "sanity:seed": "node --env-file=.env.local --import tsx scripts/seed-sanity.ts",
+    "sanity:test-workflow": "node --env-file=.env.local --import tsx scripts/test-sanity-workflow.ts"
   },
   "dependencies": {
     "@portabletext/react": "8.0.2",
