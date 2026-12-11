@@ -1,5 +1,5 @@
 import {additionalHomeCategories, company, constructionProducts, roofingProducts, services, site, videos} from '@/content/site-content.mjs'
-import type {PageContent, Product, Service, SiteData} from './types'
+import type {PageContent, Product, Service, SiteData, WebsiteVideo} from './types'
 
 export {additionalHomeCategories, company, videos}
 
@@ -8,6 +8,7 @@ const image = (item: {image: string | null; name: string; width?: number; height
 const roofing: Product[] = roofingProducts.map((item, order) => ({_id: `roofing-${item.id}`, id: item.id, name: item.name, group: item.group, description: item.description, image: image(item), order, sourcePath: item.source}))
 const construction: Product[] = constructionProducts.map((item, order) => ({_id: `construction-${item.id}`, id: item.id, name: item.name, description: item.description, image: image(item), order, sourcePath: item.source}))
 const serviceItems: Service[] = services.map((item, order) => ({_id: `service-${item.id}`, id: item.id, name: item.name, description: item.description, order}))
+const videoItems: WebsiteVideo[] = videos.map((item) => ({...item, placement: item.placement as WebsiteVideo['placement']}))
 
 const pages: Record<string, PageContent> = {
   home: {pageId: 'home', eyebrow: 'Roofing · Cladding · Construction', heading: 'Materials for a better-built Kerala.', description: 'Roofing, cladding and construction materials supported by site understanding, product guidance and project services.', primaryButton: {label: 'Explore materials', href: '/roofing-materials'}, secondaryButton: {label: 'Start an enquiry', href: '/contact-us#enquiry'}, seoTitle: 'HMART Building Solutions | Roofing & Construction Materials', seoDescription: 'Roofing, cladding and construction materials with site guidance, supply and installation support from HMART, based in Kerala.', sections: [
@@ -23,6 +24,7 @@ const pages: Record<string, PageContent> = {
   construction: {pageId: 'construction', eyebrow: 'Construction materials', heading: 'Build from a sound base.', description: 'The core source range includes masonry, reinforcement, temporary support, sand, aggregates and cement.', seoTitle: 'Construction Materials | HMART Building Solutions', seoDescription: 'Browse HMART bricks, AAC blocks, TMT bars, casuarina poles, sand, aggregates and cement from HMART, based in Kerala.', sections: [
     {_key: 'construction-catalogue', key: 'catalogue', eyebrow: 'Verified source range', heading: 'Core construction materials.', description: 'The source Hollow Bricks and AAC descriptions were incorrectly assigned. The replacement identifies the products honestly and leaves exact specifications for confirmation.'},
     {_key: 'construction-extra', key: 'additional', eyebrow: 'Also listed on the source Home page', heading: 'Additional categories, kept in view.', description: "HMART's Home page names these categories but provides no dedicated descriptions or product imagery. Confirm the current range when enquiring."},
+    {_key: 'construction-videos', key: 'videos', eyebrow: 'Materials in motion', heading: 'Construction videos.', description: 'Product and project videos published by HMART, presented without autoplay.'},
   ]},
   services: {pageId: 'services', eyebrow: 'Services', heading: 'From site reading to execution.', description: "HMART's source scope connects material selection and supply with roofing, construction support, waterproofing and documentation.", seoTitle: 'Roofing, Waterproofing & Construction Services | HMART', seoDescription: 'Explore HMART site inspection, roofing installation, material supply, renovation, waterproofing, planning and documentation support.', sections: [
     {_key: 'service-list', key: 'services', eyebrow: 'Source-verified scope', heading: 'Four connected service areas.', description: 'Final deliverables, timelines, site conditions and product requirements are confirmed directly for each project.'},
@@ -42,7 +44,7 @@ const pages: Record<string, PageContent> = {
 
 export const fallbackData: SiteData = {
   settings: {businessName: site.name, phone: site.phone, phoneHref: site.phoneHref, whatsapp: site.whatsapp, email: site.email, socialLinks: site.socialLinks},
-  pages, roofing, construction, services: serviceItems,
+  pages, roofing, construction, services: serviceItems, videos: videoItems,
   gallery: [
     {_id: 'gallery-home-support', title: 'Construction work placeholder', placement: 'Home', caption: 'Temporary gallery placeholder for construction work.', order: 0, image: {url: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=82', alt: 'Illustrative construction work', credit: 'Temporary stock placeholder'}},
     {_id: 'gallery-services-process', title: 'Site review placeholder', placement: 'Services', caption: 'Temporary gallery placeholder for site review and project support.', order: 1, image: {url: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1400&q=82', alt: 'Illustrative construction professional reviewing work', credit: 'Temporary stock placeholder'}},

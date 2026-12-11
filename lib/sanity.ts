@@ -25,6 +25,7 @@ const query = `{
   "roofing": *[_type == "roofingProduct" && hidden != true] | order(order asc){_id,"id":slug.current,name,group,description,image${imageProjection},order,sourcePath},
   "construction": *[_type == "constructionProduct" && hidden != true] | order(order asc){_id,"id":slug.current,name,description,image${imageProjection},order,sourcePath},
   "services": *[_type == "service" && hidden != true] | order(order asc){_id,"id":slug.current,name,description,image${imageProjection},order},
+  "videos": *[_type == "video" && hidden != true] | order(order asc){_id,title,youtubeUrl,description,placement,order},
   "gallery": *[_type == "galleryImage" && hidden != true] | order(order asc){_id,title,placement,image${imageProjection},caption,order},
   "posts": *[_type == "blogPost" && hidden != true] | order(publishedAt desc){_id,title,"slug":slug.current,excerpt,image${imageProjection},author,publishedAt,body,seoTitle,seoDescription}
 }`
@@ -38,6 +39,7 @@ export async function getSiteData(): Promise<SiteData> {
       roofing: SiteData['roofing']
       construction: SiteData['construction']
       services: SiteData['services']
+      videos: SiteData['videos']
       gallery: SiteData['gallery']
       posts: SiteData['posts']
     }>(query, {}, {next: {revalidate: 3600, tags: ['sanity-content']}})
@@ -59,6 +61,7 @@ export async function getSiteData(): Promise<SiteData> {
       roofing: result.roofing || [],
       construction: result.construction || [],
       services: result.services || [],
+      videos: result.videos?.length ? result.videos : fallbackData.videos,
       gallery,
       posts: result.posts || [],
     }

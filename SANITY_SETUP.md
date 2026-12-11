@@ -40,12 +40,14 @@ Run `npm run dev`, then open `http://localhost:3000/studio`. Sanity prompts the 
 
 To publish a change:
 
-1. Choose a page, product, service, gallery image, site settings or blog post.
+1. Choose a page, product, service, video, gallery image, site settings or blog post.
 2. Edit the fields, image and alternative text.
 3. Click **Publish**. Drafts are not shown on the public site.
 4. To remove a published item without deleting it, enable **Hide from website** and publish. To return a document to draft-only state, use Sanity's **Unpublish** action.
 
-Products and services are ordered by **Display order**; lower numbers appear first. Page sections can be reordered by dragging them in their array.
+Products, services and videos are ordered by **Display order**; lower numbers appear first. Page sections can be reordered by dragging them in their array.
+
+To add a video, open **Videos**, create a document, paste its YouTube URL, choose **Roofing Materials** or **Construction Materials**, set its display order, and publish. The site accepts standard YouTube watch, share, Shorts and embed URLs. Videos use privacy-enhanced YouTube embeds and never autoplay.
 
 ## 5. Make published edits refresh the website
 
@@ -54,7 +56,7 @@ In **Sanity Manage > API > Webhooks**, create a webhook with:
 - URL: `https://YOUR-DEPLOYMENT.example/api/revalidate`
 - Dataset: `production`
 - Trigger on: create, update and delete
-- Filter: `_type in ["siteSettings", "pageContent", "service", "roofingProduct", "constructionProduct", "galleryImage", "blogPost"]`
+- Filter: `_type in ["siteSettings", "pageContent", "service", "roofingProduct", "constructionProduct", "video", "galleryImage", "blogPost"]`
 - HTTP method: POST
 - Secret: exactly the same value as `SANITY_REVALIDATE_SECRET`
 - Enable the webhook/signature option

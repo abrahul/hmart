@@ -71,6 +71,10 @@ for (const service of fallbackData.services) {
   await client.createOrReplace({_id: service._id, _type: 'service', name: service.name, slug: {_type: 'slug', current: service.id}, description: service.description, order: service.order, hidden: false})
 }
 
+for (const video of fallbackData.videos) {
+  await client.createOrReplace({_id: video._id, _type: 'video', title: video.title, youtubeUrl: video.youtubeUrl, description: video.description, placement: video.placement, order: video.order, hidden: false})
+}
+
 console.log('Migrating the two illustrative supporting photographs…')
 const gallery = [
   {id: 'gallery-home-support', title: 'Home service preview', placement: 'Home', url: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=82', filename: 'illustrative-construction-work.jpg', alt: 'Illustrative construction work'},

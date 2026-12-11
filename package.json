@@ -12,6 +12,7 @@
     "studio": "sanity dev",
     "studio:deploy": "sanity deploy",
     "sanity:seed": "node --env-file=.env.local --import tsx scripts/seed-sanity.ts",
+    "sanity:seed-videos": "node --env-file=.env.local --import tsx scripts/seed-videos.ts",
     "sanity:test-workflow": "node --env-file=.env.local --import tsx scripts/test-sanity-workflow.ts"
   },
   "dependencies": {

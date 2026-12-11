@@ -13,4 +13,5 @@ export type Product = {_id: string; id: string; name: string; group?: string; de
 export type Service = {_id: string; id: string; name: string; description: string; image?: CmsImage; order: number}
 export type BlogPost = {_id: string; title: string; slug: string; excerpt: string; image?: CmsImage; author?: string; publishedAt?: string; body?: unknown[]; seoTitle?: string; seoDescription?: string}
 export type GalleryItem = {_id: string; title: string; placement: string; image: CmsImage; caption?: string; order: number}
-export type SiteData = {settings: SiteSettings; pages: Record<string, PageContent>; roofing: Product[]; construction: Product[]; services: Service[]; gallery: GalleryItem[]; posts: BlogPost[]}
+export type WebsiteVideo = {_id: string; title: string; youtubeUrl: string; description?: string; placement: 'roofing' | 'construction'; order: number}
+export type SiteData = {settings: SiteSettings; pages: Record<string, PageContent>; roofing: Product[]; construction: Product[]; services: Service[]; videos: WebsiteVideo[]; gallery: GalleryItem[]; posts: BlogPost[]}

@@ -143,9 +143,12 @@ export const services = [
 ];
 
 export const videos = [
-  { id: "eXbYDgi_2Ao", title: "Premium cladding profile sheets", context: "Roofing Materials source page" },
-  { id: "1gbiUysyBx0", title: "Stone-coated metal roofing sheets", context: "Roofing Materials source page" },
-  { id: "Xhk8XPYO1So", title: "AAC bricks", context: "Construction Materials source page" }
+  { _id: "video-premium-cladding", title: "Premium cladding profile sheets", youtubeUrl: "https://www.youtube.com/watch?v=eXbYDgi_2Ao", description: "Roofing and cladding material video from HMART.", placement: "roofing", order: 0 },
+  { _id: "video-stone-coated-roofing", title: "Stone-coated metal roofing sheets", youtubeUrl: "https://www.youtube.com/watch?v=1gbiUysyBx0", description: "Stone-coated roofing material video from HMART.", placement: "roofing", order: 1 },
+  { _id: "video-matte-tile-sheet", title: "മാറ്റ് കളർ ടൈൽ ഷീറ്റ് | ആകർഷകമായ മേൽക്കൂരയ്ക്ക് 15 വർഷത്തെ വാറന്റി", youtubeUrl: "https://www.youtube.com/watch?v=RToPILCokZQ", description: "Matte-colour tile roofing sheet presented by HMART. Confirm current product specifications and warranty terms directly with HMART.", placement: "roofing", order: 2 },
+  { _id: "video-trafford-roofing", title: "4,500 Sq. Ft. Matte Colour Trafford Roofing Sheets | 15-Year Warranty", youtubeUrl: "https://www.youtube.com/watch?v=LM7u8W5nK3E", description: "HMART matte-colour Trafford roofing sheet project. Confirm current product specifications and warranty terms directly with HMART.", placement: "roofing", order: 3 },
+  { _id: "video-kca-delivery", title: "Roofing sheet delivery at KCA Cricket Ground, Kasaragod", youtubeUrl: "https://www.youtube.com/watch?v=f4xvOO5JwSU", description: "Roofing sheet delivery by HMART at KCA Cricket Ground, Kasaragod.", placement: "roofing", order: 4 },
+  { _id: "video-aac-bricks", title: "AAC bricks", youtubeUrl: "https://www.youtube.com/watch?v=Xhk8XPYO1So", description: "Autoclaved Aerated Concrete material video from HMART.", placement: "construction", order: 0 }
 ];
 
 export const company = {
