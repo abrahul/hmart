@@ -111,6 +111,10 @@ export const constructionProducts = [
   },
   {
     id: "cement", name: "Cement", image: "/assets/products/construction-cement.jpg", width: 398, height: 500,
+    photos: [
+      {image: "/assets/products/construction-cement-stacked-bags.png", width: 1536, height: 1024, alt: "Stacked unbranded cement bags on a pallet in a building-material warehouse", credit: "Illustrative cement product photo"},
+      {image: "/assets/products/construction-cement-powder-detail.png", width: 1536, height: 1024, alt: "Close-up of dry grey cement powder beside a masonry trowel and an unbranded bag", credit: "Illustrative cement product photo"}
+    ],
     description: "General cement products listed for homes, commercial buildings and industrial construction.", source: "/construction-materials"
   }
 ];

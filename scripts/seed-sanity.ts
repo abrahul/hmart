@@ -31,6 +31,15 @@ function imageValue(asset: {_id: string}, alt: string, credit: string) {
   return {_type: 'image', asset: {_type: 'reference', _ref: asset._id}, alt, credit}
 }
 
+async function uploadProductPhotos(product: {id: string; photos?: Array<{url?: string; alt?: string; credit?: string}>}) {
+  return Promise.all((product.photos || []).flatMap((photo, index) => photo.url ? [
+    uploadLocal(photo.url, photo.url.split('/').pop() || `${product.id}-photo-${index + 1}.png`).then(asset => ({
+      _key: `${product.id}-photo-${index + 1}`,
+      ...imageValue(asset, photo.alt || `${product.id} product photo`, photo.credit || 'Product image'),
+    })),
+  ] : []))
+}
+
 const heroImages: Record<string, {url: string; alt: string; filename: string}> = {
   home: {url: 'https://images.unsplash.com/photo-1609867271967-a82f85c48531?auto=format&fit=crop&w=1800&q=84', alt: 'Illustrative contemporary tropical architecture with a pitched roof', filename: 'illustrative-home-architecture.jpg'},
   roofing: {url: 'https://images.unsplash.com/photo-1654848232800-20fbc9cdbc10?auto=format&fit=crop&w=1800&q=84', alt: 'Illustrative close view of contemporary roofing', filename: 'illustrative-roofing.jpg'},
@@ -57,13 +66,15 @@ for (const page of Object.values(fallbackData.pages)) {
 console.log('Migrating roofing and cladding products…')
 for (const product of fallbackData.roofing) {
   const asset = product.image?.url ? await uploadLocal(product.image.url, product.image.url.split('/').pop() || `${product.id}.jpg`) : null
-  await client.createOrReplace({_id: product._id, _type: 'roofingProduct', name: product.name, slug: {_type: 'slug', current: product.id}, group: product.group, description: product.description, image: asset ? imageValue(asset, product.image?.alt || product.name, product.image?.credit || 'Source-site product image') : undefined, order: product.order, hidden: false, sourcePath: product.sourcePath})
+  const photos = await uploadProductPhotos(product)
+  await client.createOrReplace({_id: product._id, _type: 'roofingProduct', name: product.name, slug: {_type: 'slug', current: product.id}, group: product.group, description: product.description, image: asset ? imageValue(asset, product.image?.alt || product.name, product.image?.credit || 'Source-site product image') : undefined, photos, order: product.order, hidden: false, sourcePath: product.sourcePath})
 }
 
 console.log('Migrating construction products…')
 for (const product of fallbackData.construction) {
   const asset = product.image?.url ? await uploadLocal(product.image.url, product.image.url.split('/').pop() || `${product.id}.jpg`) : null
-  await client.createOrReplace({_id: product._id, _type: 'constructionProduct', name: product.name, slug: {_type: 'slug', current: product.id}, description: product.description, image: asset ? imageValue(asset, product.image?.alt || product.name, product.image?.credit || 'Source-site product image') : undefined, order: product.order, hidden: false, sourcePath: product.sourcePath})
+  const photos = await uploadProductPhotos(product)
+  await client.createOrReplace({_id: product._id, _type: 'constructionProduct', name: product.name, slug: {_type: 'slug', current: product.id}, description: product.description, image: asset ? imageValue(asset, product.image?.alt || product.name, product.image?.credit || 'Source-site product image') : undefined, photos, order: product.order, hidden: false, sourcePath: product.sourcePath})
 }
 
 console.log('Migrating services…')

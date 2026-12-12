@@ -1,12 +1,18 @@
 import {additionalHomeCategories, company, constructionProducts, roofingProducts, services, site, videos} from '@/content/site-content.mjs'
-import type {PageContent, Product, Service, SiteData, WebsiteVideo} from './types'
+import type {CmsImage, PageContent, Product, Service, SiteData, WebsiteVideo} from './types'
 
 export {additionalHomeCategories, company, videos}
 
-const image = (item: {image: string | null; name: string; width?: number; height?: number}) => item.image ? ({url: item.image, alt: `Source-site product image for ${item.name}`, credit: 'Source-site product image', width: item.width, height: item.height}) : undefined
+type LegacyImageItem = {id: string; name: string; group?: string; image: string | null; width?: number; height?: number; photos?: {image: string; width?: number; height?: number; alt?: string; credit?: string}[]; description: string; source: string}
 
-const roofing: Product[] = roofingProducts.map((item, order) => ({_id: `roofing-${item.id}`, id: item.id, name: item.name, group: item.group, description: item.description, image: image(item), order, sourcePath: item.source}))
-const construction: Product[] = constructionProducts.map((item, order) => ({_id: `construction-${item.id}`, id: item.id, name: item.name, description: item.description, image: image(item), order, sourcePath: item.source}))
+const image = (item: {image: string | null; name?: string; alt?: string; credit?: string; width?: number; height?: number}): CmsImage | undefined => item.image ? ({url: item.image, alt: item.alt || `Source-site product image for ${item.name}`, credit: item.credit || 'Source-site product image', width: item.width, height: item.height}) : undefined
+const photos = (items?: LegacyImageItem['photos']): CmsImage[] | undefined => items?.flatMap(item => {
+  const mapped = image(item)
+  return mapped ? [mapped] : []
+})
+
+const roofing: Product[] = (roofingProducts as LegacyImageItem[]).map((item, order) => ({_id: `roofing-${item.id}`, id: item.id, name: item.name, group: item.group, description: item.description, image: image(item), photos: photos(item.photos), order, sourcePath: item.source}))
+const construction: Product[] = (constructionProducts as LegacyImageItem[]).map((item, order) => ({_id: `construction-${item.id}`, id: item.id, name: item.name, description: item.description, image: image(item), photos: photos(item.photos), order, sourcePath: item.source}))
 const serviceItems: Service[] = services.map((item, order) => ({_id: `service-${item.id}`, id: item.id, name: item.name, description: item.description, order}))
 const videoItems: WebsiteVideo[] = videos.map((item) => ({...item, placement: item.placement as WebsiteVideo['placement']}))
 

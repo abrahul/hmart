@@ -1,4 +1,4 @@
-export type LegacyImageItem = {id: string; name: string; group?: string; image: string | null; width?: number; height?: number; description: string; source: string}
+export type LegacyImageItem = {id: string; name: string; group?: string; image: string | null; width?: number; height?: number; photos?: {image: string; width?: number; height?: number; alt?: string; credit?: string}[]; description: string; source: string}
 export const site: {name: string; phone: string; phoneHref: string; whatsapp: string; email: string; socialLinks: {label: string; url: string}[]; sourceUrl: string}
 export const navigation: [string, string][]
 export const roofingProducts: LegacyImageItem[]
