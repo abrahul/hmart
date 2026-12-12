@@ -9,7 +9,7 @@ export type PageContent = {
   primaryButton?: {label?: string; href?: string}; secondaryButton?: {label?: string; href?: string};
   sections?: PageSection[]; seoTitle?: string; seoDescription?: string; seoImage?: CmsImage
 }
-export type Product = {_id: string; id: string; name: string; group?: string; description: string; image?: CmsImage; order: number; sourcePath?: string}
+export type Product = {_id: string; id: string; name: string; group?: string; description: string; image?: CmsImage; photos?: CmsImage[]; order: number; sourcePath?: string}
 export type Service = {_id: string; id: string; name: string; description: string; image?: CmsImage; order: number}
 export type BlogPost = {_id: string; title: string; slug: string; excerpt: string; image?: CmsImage; author?: string; publishedAt?: string; body?: unknown[]; seoTitle?: string; seoDescription?: string}
 export type GalleryItem = {_id: string; title: string; placement: string; image: CmsImage; caption?: string; order: number}

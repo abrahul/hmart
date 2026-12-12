@@ -22,8 +22,8 @@ const imageProjection = `{alt,credit,"url":asset->url,"width":asset->metadata.di
 const query = `{
   "settings": *[_type == "siteSettings"][0]{businessName,logo${imageProjection},phone,phoneHref,whatsapp,email,socialLinks},
   "pages": *[_type == "pageContent"]{pageId,eyebrow,heading,description,image${imageProjection},primaryButton,secondaryButton,sections[]{_key,key,eyebrow,heading,description,buttonLabel,buttonHref,hidden},seoTitle,seoDescription,seoImage${imageProjection}},
-  "roofing": *[_type == "roofingProduct" && hidden != true] | order(order asc){_id,"id":slug.current,name,group,description,image${imageProjection},order,sourcePath},
-  "construction": *[_type == "constructionProduct" && hidden != true] | order(order asc){_id,"id":slug.current,name,description,image${imageProjection},order,sourcePath},
+  "roofing": *[_type == "roofingProduct" && hidden != true] | order(order asc){_id,"id":slug.current,name,group,description,image${imageProjection},photos[]${imageProjection},order,sourcePath},
+  "construction": *[_type == "constructionProduct" && hidden != true] | order(order asc){_id,"id":slug.current,name,description,image${imageProjection},photos[]${imageProjection},order,sourcePath},
   "services": *[_type == "service" && hidden != true] | order(order asc){_id,"id":slug.current,name,description,image${imageProjection},order},
   "videos": *[_type == "video" && hidden != true] | order(order asc){_id,title,youtubeUrl,description,placement,order},
   "gallery": *[_type == "galleryImage" && hidden != true] | order(order asc){_id,title,placement,image${imageProjection},caption,order},

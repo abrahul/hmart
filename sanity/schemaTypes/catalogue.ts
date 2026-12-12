@@ -1,11 +1,11 @@
 import {defineField, defineType} from 'sanity'
-import {hiddenField, imageWithAlt, orderField, seoFields} from './shared'
+import {hiddenField, imageWithAlt, orderField, productPhotos, seoFields} from './shared'
 
 const productFields = [
   defineField({name: 'name', title: 'Product name', type: 'string', validation: (r) => r.required()}),
   defineField({name: 'slug', title: 'Product ID', type: 'slug', options: {source: 'name'}, validation: (r) => r.required()}),
   defineField({name: 'description', title: 'Description', type: 'text', rows: 4, validation: (r) => r.required()}),
-  imageWithAlt, orderField, hiddenField,
+  imageWithAlt, productPhotos, orderField, hiddenField,
   defineField({name: 'sourcePath', title: 'Original source page', type: 'string', readOnly: true, description: 'Migration provenance from hmartbs.com.'}),
 ]
 
@@ -17,13 +17,19 @@ export const roofingProduct = defineType({
     ...productFields.slice(2),
   ],
   orderings: [{title: 'Website order', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]}],
-  preview: {select: {title: 'name', subtitle: 'group', media: 'image'}},
+  preview: {
+    select: {title: 'name', subtitle: 'group', mainPhoto: 'image', firstAdditionalPhoto: 'photos.0'},
+    prepare: ({title, subtitle, mainPhoto, firstAdditionalPhoto}) => ({title, subtitle, media: mainPhoto || firstAdditionalPhoto}),
+  },
 })
 
 export const constructionProduct = defineType({
   name: 'constructionProduct', title: 'Construction product', type: 'document', fields: productFields,
   orderings: [{title: 'Website order', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]}],
-  preview: {select: {title: 'name', subtitle: 'description', media: 'image'}},
+  preview: {
+    select: {title: 'name', subtitle: 'description', mainPhoto: 'image', firstAdditionalPhoto: 'photos.0'},
+    prepare: ({title, subtitle, mainPhoto, firstAdditionalPhoto}) => ({title, subtitle, media: mainPhoto || firstAdditionalPhoto}),
+  },
 })
 
 export const service = defineType({

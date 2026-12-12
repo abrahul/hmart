@@ -23,6 +23,34 @@ export const imageWithAlt = defineField({
   ],
 })
 
+export const productPhotos = defineField({
+  name: 'photos',
+  title: 'Additional photos',
+  type: 'array',
+  description: 'Add more views of this product. Drag photos to control their website order.',
+  of: [
+    defineArrayMember({
+      type: 'image',
+      options: {hotspot: true},
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+          description: 'Describe this view for screen-reader users.',
+          validation: (rule) => rule.required().min(4).warning('Add useful alt text.'),
+        }),
+        defineField({
+          name: 'credit',
+          title: 'Credit or status label',
+          type: 'string',
+        }),
+      ],
+    }),
+  ],
+  validation: (rule) => rule.max(12).unique(),
+})
+
 export const orderField = defineField({
   name: 'order', title: 'Display order', type: 'number', initialValue: 100,
   description: 'Lower numbers appear first. You can also drag items in an array where available.',

@@ -41,7 +41,7 @@ Run `npm run dev`, then open `http://localhost:3000/studio`. Sanity prompts the 
 To publish a change:
 
 1. Choose a page, product, service, video, gallery image, site settings or blog post.
-2. Edit the fields, image and alternative text.
+2. Edit the fields, main photo and alternative text. Products can also contain multiple ordered images under **Additional photos**; drag them to change their website order.
 3. Click **Publish**. Drafts are not shown on the public site.
 4. To remove a published item without deleting it, enable **Hide from website** and publish. To return a document to draft-only state, use Sanity's **Unpublish** action.
 
