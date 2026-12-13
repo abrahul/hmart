@@ -7,7 +7,7 @@ export const video = defineType({
   name: 'video',
   title: 'Video',
   type: 'document',
-  description: 'YouTube videos displayed on the Roofing or Construction Materials page.',
+  description: 'YouTube videos displayed on the Roofing Materials, Construction Materials or Gallery page.',
   fields: [
     defineField({name: 'title', title: 'Public title', type: 'string', validation: (r) => r.required()}),
     defineField({
@@ -25,6 +25,7 @@ export const video = defineType({
       options: {list: [
         {title: 'Roofing Materials', value: 'roofing'},
         {title: 'Construction Materials', value: 'construction'},
+        {title: 'Gallery', value: 'gallery'},
       ], layout: 'radio'},
       validation: (r) => r.required(),
     }),
@@ -32,5 +33,11 @@ export const video = defineType({
     hiddenField,
   ],
   orderings: [{title: 'Website order', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]}],
-  preview: {select: {title: 'title', placement: 'placement'}, prepare: ({title, placement}) => ({title, subtitle: placement === 'construction' ? 'Construction Materials' : 'Roofing Materials'})},
+  preview: {
+    select: {title: 'title', placement: 'placement'},
+    prepare: ({title, placement}) => ({
+      title,
+      subtitle: placement === 'construction' ? 'Construction Materials' : placement === 'gallery' ? 'Gallery' : 'Roofing Materials',
+    }),
+  },
 })

@@ -47,7 +47,7 @@ To publish a change:
 
 Products, services and videos are ordered by **Display order**; lower numbers appear first. Page sections can be reordered by dragging them in their array.
 
-To add a video, open **Videos**, create a document, paste its YouTube URL, choose **Roofing Materials** or **Construction Materials**, set its display order, and publish. The site accepts standard YouTube watch, share, Shorts and embed URLs. Videos use privacy-enhanced YouTube embeds and never autoplay.
+To add a video, open **Videos**, create a document, paste its YouTube URL, choose **Roofing Materials**, **Construction Materials** or **Gallery**, set its display order, and publish. Gallery videos are mixed with gallery photos according to their display-order values. The site accepts standard YouTube watch, share, Shorts and embed URLs. Videos use privacy-enhanced YouTube embeds and never autoplay.
 
 ## 5. Make published edits refresh the website
 
