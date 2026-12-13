@@ -53,7 +53,7 @@ export const productPhotos = defineField({
 
 export const orderField = defineField({
   name: 'order', title: 'Display order', type: 'number', initialValue: 100,
-  description: 'Lower numbers appear first. You can also drag items in an array where available.',
+  description: 'Lower numbers appear first.',
   validation: (rule) => rule.required().integer().min(0),
 })
 
