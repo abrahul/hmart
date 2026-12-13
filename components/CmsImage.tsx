@@ -6,7 +6,3 @@ export function CmsImage({image, fallback, fallbackAlt, priority = false, sizes 
   if (!src) return null
   return <Image className={className} src={src} width={image?.width || 1600} height={image?.height || 1000} alt={image?.alt || fallbackAlt} priority={priority} sizes={sizes} />
 }
-
-export function ImageLabel({children}: {children?: React.ReactNode}) {
-  return children ? <span className="image-label">{children}</span> : null
-}

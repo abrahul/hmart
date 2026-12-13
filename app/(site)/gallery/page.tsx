@@ -1,6 +1,6 @@
 import type {Metadata} from 'next'
 import Link from 'next/link'
-import {CmsImage, ImageLabel} from '@/components/CmsImage'
+import {CmsImage} from '@/components/CmsImage'
 import {pageMetadata} from '@/lib/page'
 import {getSiteData} from '@/lib/sanity'
 
@@ -20,7 +20,7 @@ export default async function GalleryPage() {
     </section>
     {gallery.length ? <section className="gallery-section section-pad" aria-label="Gallery images">
       <div className="gallery-grid">{gallery.map((item, index) => <figure className="gallery-card reveal" key={item._id} style={{'--index': index} as React.CSSProperties}>
-        <div><CmsImage image={item.image} fallbackAlt={item.title} sizes="(max-width: 760px) 100vw, 50vw" /><ImageLabel>{item.image.credit}</ImageLabel></div>
+        <div><CmsImage image={item.image} fallbackAlt={item.title} sizes="(max-width: 760px) 100vw, 50vw" /></div>
         {item.caption && <figcaption><span>{String(index + 1).padStart(2, '0')}</span><p>{item.caption}</p></figcaption>}
       </figure>)}</div>
     </section> : <section className="gallery-empty section-pad">
