@@ -45,9 +45,9 @@ To publish a change:
 3. Click **Publish**. Drafts are not shown on the public site.
 4. To remove a published item without deleting it, enable **Hide from website** and publish. To return a document to draft-only state, use Sanity's **Unpublish** action.
 
-Products, services and videos are ordered by **Display order**; lower numbers appear first. Page sections can be reordered by dragging them in their array.
+Products, services, videos and gallery images are ordered by dragging them up or down in their Studio lists. Page sections can also be reordered by dragging them in their array.
 
-To add a video, open **Videos**, create a document, paste its YouTube URL, choose **Roofing Materials**, **Construction Materials** or **Gallery**, set its display order, and publish. Gallery videos are mixed with gallery photos according to their display-order values. The site accepts standard YouTube watch, share, Shorts and embed URLs. Videos use privacy-enhanced YouTube embeds and never autoplay.
+To add a video, open **Videos**, create a document, paste its YouTube URL, choose **Roofing Materials**, **Construction Materials** or **Gallery**, and publish. Return to the Videos list and drag it into the desired position. Gallery videos and photos each use the order of their corresponding Studio list. The site accepts standard YouTube watch, share, Shorts and embed URLs. Videos use privacy-enhanced YouTube embeds and never autoplay.
 
 ## 5. Make published edits refresh the website
 

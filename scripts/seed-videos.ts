@@ -1,5 +1,6 @@
 import {createClient} from '@sanity/client'
 import {fallbackData} from '../lib/fallback-data'
+import {createOrderRanks} from './order-rank'
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
@@ -13,8 +14,9 @@ if (!projectId || projectId === 'your-project-id' || !token) {
 const client = createClient({projectId, dataset, apiVersion, token, useCdn: false})
 
 async function main() {
-  for (const video of fallbackData.videos) {
-    await client.createOrReplace({_id: video._id, _type: 'video', title: video.title, youtubeUrl: video.youtubeUrl, description: video.description, placement: video.placement, order: video.order, hidden: false})
+  const ranks = createOrderRanks(fallbackData.videos.length)
+  for (const [index, video] of fallbackData.videos.entries()) {
+    await client.createOrReplace({_id: video._id, _type: 'video', title: video.title, youtubeUrl: video.youtubeUrl, description: video.description, placement: video.placement, orderRank: ranks[index], order: video.order, hidden: false})
   }
   console.log(`Published ${fallbackData.videos.length} video records to Sanity.`)
 }

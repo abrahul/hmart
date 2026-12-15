@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {orderRankField, orderRankOrdering} from '@sanity/orderable-document-list'
 import {hiddenField, orderField} from './shared'
 
 const youtubeUrlPattern = /^https?:\/\/(?:www\.)?(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|embed\/)|youtu\.be\/)[A-Za-z0-9_-]{11}(?:[?&#/].*)?$/i
@@ -29,10 +30,11 @@ export const video = defineType({
       ], layout: 'radio'},
       validation: (r) => r.required(),
     }),
+    orderRankField({type: 'video'}),
     orderField,
     hiddenField,
   ],
-  orderings: [{title: 'Website order', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]}],
+  orderings: [orderRankOrdering],
   preview: {
     select: {title: 'title', placement: 'placement'},
     prepare: ({title, placement}) => ({

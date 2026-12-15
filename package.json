@@ -13,14 +13,17 @@
     "studio:deploy": "sanity deploy",
     "sanity:seed": "node --env-file=.env.local --import tsx scripts/seed-sanity.ts",
     "sanity:seed-videos": "node --env-file=.env.local --import tsx scripts/seed-videos.ts",
+    "sanity:migrate-order-ranks": "node --env-file=.env.local --import tsx scripts/migrate-order-ranks.ts",
     "sanity:test-workflow": "node --env-file=.env.local --import tsx scripts/test-sanity-workflow.ts"
   },
   "dependencies": {
     "@portabletext/react": "8.0.2",
     "@sanity/client": "8.17.0",
     "@sanity/image-url": "2.2.0",
+    "@sanity/orderable-document-list": "^2.0.32",
     "@sanity/vision": "6.25.0",
     "@sanity/webhook": "4.0.4",
+    "lexorank": "^1.0.5",
     "next": "16.3.7",
     "next-sanity": "13.5.1",
     "react": "^19.3.1",

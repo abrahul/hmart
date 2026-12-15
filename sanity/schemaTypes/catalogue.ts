@@ -1,22 +1,25 @@
 import {defineField, defineType} from 'sanity'
+import {orderRankField, orderRankOrdering} from '@sanity/orderable-document-list'
 import {hiddenField, imageWithAlt, orderField, productPhotos, seoFields} from './shared'
 
-const productFields = [
+const productFields = (type: 'roofingProduct' | 'constructionProduct') => [
   defineField({name: 'name', title: 'Product name', type: 'string', validation: (r) => r.required()}),
   defineField({name: 'slug', title: 'Product ID', type: 'slug', options: {source: 'name'}, validation: (r) => r.required()}),
   defineField({name: 'description', title: 'Description', type: 'text', rows: 4, validation: (r) => r.required()}),
-  imageWithAlt, productPhotos, orderField, hiddenField,
+  imageWithAlt, productPhotos, orderRankField({type}), orderField, hiddenField,
   defineField({name: 'sourcePath', title: 'Original source page', type: 'string', readOnly: true, description: 'Migration provenance from hmartbs.com.'}),
 ]
+
+const roofingProductFields = productFields('roofingProduct')
 
 export const roofingProduct = defineType({
   name: 'roofingProduct', title: 'Roofing & cladding product', type: 'document',
   fields: [
-    ...productFields.slice(0, 2),
+    ...roofingProductFields.slice(0, 2),
     defineField({name: 'group', title: 'Filter category', type: 'string', options: {list: ['Roofing', 'Cladding & Panels']}, validation: (r) => r.required()}),
-    ...productFields.slice(2),
+    ...roofingProductFields.slice(2),
   ],
-  orderings: [{title: 'Website order', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]}],
+  orderings: [orderRankOrdering],
   preview: {
     select: {title: 'name', subtitle: 'group', mainPhoto: 'image', firstAdditionalPhoto: 'photos.0'},
     prepare: ({title, subtitle, mainPhoto, firstAdditionalPhoto}) => ({title, subtitle, media: mainPhoto || firstAdditionalPhoto}),
@@ -24,8 +27,8 @@ export const roofingProduct = defineType({
 })
 
 export const constructionProduct = defineType({
-  name: 'constructionProduct', title: 'Construction product', type: 'document', fields: productFields,
-  orderings: [{title: 'Website order', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]}],
+  name: 'constructionProduct', title: 'Construction product', type: 'document', fields: productFields('constructionProduct'),
+  orderings: [orderRankOrdering],
   preview: {
     select: {title: 'name', subtitle: 'description', mainPhoto: 'image', firstAdditionalPhoto: 'photos.0'},
     prepare: ({title, subtitle, mainPhoto, firstAdditionalPhoto}) => ({title, subtitle, media: mainPhoto || firstAdditionalPhoto}),
@@ -38,9 +41,9 @@ export const service = defineType({
     defineField({name: 'name', title: 'Service name', type: 'string', validation: (r) => r.required()}),
     defineField({name: 'slug', title: 'Service ID', type: 'slug', options: {source: 'name'}, validation: (r) => r.required()}),
     defineField({name: 'description', title: 'Description', type: 'text', rows: 4, validation: (r) => r.required()}),
-    imageWithAlt, orderField, hiddenField,
+    imageWithAlt, orderRankField({type: 'service'}), orderField, hiddenField,
   ],
-  orderings: [{title: 'Website order', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]}],
+  orderings: [orderRankOrdering],
   preview: {select: {title: 'name', subtitle: 'description', media: 'image'}},
 })
 
@@ -51,8 +54,9 @@ export const galleryImage = defineType({
     imageWithAlt,
     defineField({name: 'caption', title: 'Public caption', type: 'string'}),
     defineField({name: 'placement', title: 'Page placement', type: 'string', options: {list: ['Home', 'Roofing', 'Construction', 'Services', 'Gallery', 'About', 'Contact']}, validation: (r) => r.required()}),
-    orderField, hiddenField,
+    orderRankField({type: 'galleryImage'}), orderField, hiddenField,
   ],
+  orderings: [orderRankOrdering],
   preview: {select: {title: 'title', subtitle: 'placement', media: 'image'}},
 })
 

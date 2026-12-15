@@ -2,6 +2,7 @@ import {createReadStream, existsSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {createClient} from '@sanity/client'
 import {fallbackData} from '../lib/fallback-data'
+import {createOrderRanks} from './order-rank'
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
@@ -64,26 +65,30 @@ for (const page of Object.values(fallbackData.pages)) {
 }
 
 console.log('Migrating roofing and cladding products…')
-for (const product of fallbackData.roofing) {
+const roofingRanks = createOrderRanks(fallbackData.roofing.length)
+for (const [index, product] of fallbackData.roofing.entries()) {
   const asset = product.image?.url ? await uploadLocal(product.image.url, product.image.url.split('/').pop() || `${product.id}.jpg`) : null
   const photos = await uploadProductPhotos(product)
-  await client.createOrReplace({_id: product._id, _type: 'roofingProduct', name: product.name, slug: {_type: 'slug', current: product.id}, group: product.group, description: product.description, image: asset ? imageValue(asset, product.image?.alt || product.name, product.image?.credit || 'Source-site product image') : undefined, photos, order: product.order, hidden: false, sourcePath: product.sourcePath})
+  await client.createOrReplace({_id: product._id, _type: 'roofingProduct', name: product.name, slug: {_type: 'slug', current: product.id}, group: product.group, description: product.description, image: asset ? imageValue(asset, product.image?.alt || product.name, product.image?.credit || 'Source-site product image') : undefined, photos, orderRank: roofingRanks[index], order: product.order, hidden: false, sourcePath: product.sourcePath})
 }
 
 console.log('Migrating construction products…')
-for (const product of fallbackData.construction) {
+const constructionRanks = createOrderRanks(fallbackData.construction.length)
+for (const [index, product] of fallbackData.construction.entries()) {
   const asset = product.image?.url ? await uploadLocal(product.image.url, product.image.url.split('/').pop() || `${product.id}.jpg`) : null
   const photos = await uploadProductPhotos(product)
-  await client.createOrReplace({_id: product._id, _type: 'constructionProduct', name: product.name, slug: {_type: 'slug', current: product.id}, description: product.description, image: asset ? imageValue(asset, product.image?.alt || product.name, product.image?.credit || 'Source-site product image') : undefined, photos, order: product.order, hidden: false, sourcePath: product.sourcePath})
+  await client.createOrReplace({_id: product._id, _type: 'constructionProduct', name: product.name, slug: {_type: 'slug', current: product.id}, description: product.description, image: asset ? imageValue(asset, product.image?.alt || product.name, product.image?.credit || 'Source-site product image') : undefined, photos, orderRank: constructionRanks[index], order: product.order, hidden: false, sourcePath: product.sourcePath})
 }
 
 console.log('Migrating services…')
-for (const service of fallbackData.services) {
-  await client.createOrReplace({_id: service._id, _type: 'service', name: service.name, slug: {_type: 'slug', current: service.id}, description: service.description, order: service.order, hidden: false})
+const serviceRanks = createOrderRanks(fallbackData.services.length)
+for (const [index, service] of fallbackData.services.entries()) {
+  await client.createOrReplace({_id: service._id, _type: 'service', name: service.name, slug: {_type: 'slug', current: service.id}, description: service.description, orderRank: serviceRanks[index], order: service.order, hidden: false})
 }
 
-for (const video of fallbackData.videos) {
-  await client.createOrReplace({_id: video._id, _type: 'video', title: video.title, youtubeUrl: video.youtubeUrl, description: video.description, placement: video.placement, order: video.order, hidden: false})
+const videoRanks = createOrderRanks(fallbackData.videos.length)
+for (const [index, video] of fallbackData.videos.entries()) {
+  await client.createOrReplace({_id: video._id, _type: 'video', title: video.title, youtubeUrl: video.youtubeUrl, description: video.description, placement: video.placement, orderRank: videoRanks[index], order: video.order, hidden: false})
 }
 
 console.log('Migrating the two illustrative supporting photographs…')
@@ -91,9 +96,10 @@ const gallery = [
   {id: 'gallery-home-support', title: 'Home service preview', placement: 'Home', url: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=82', filename: 'illustrative-construction-work.jpg', alt: 'Illustrative construction work'},
   {id: 'gallery-services-process', title: 'Services process', placement: 'Services', url: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1400&q=82', filename: 'illustrative-site-review.jpg', alt: 'Illustrative construction professional reviewing work'},
 ]
+const galleryRanks = createOrderRanks(gallery.length)
 for (const [order, item] of gallery.entries()) {
   const asset = await uploadRemote(item.url, item.filename)
-  await client.createOrReplace({_id: item.id, _type: 'galleryImage', title: item.title, placement: item.placement, image: imageValue(asset, item.alt, 'Illustrative stock photography'), caption: 'Illustrative stock photography', order, hidden: false})
+  await client.createOrReplace({_id: item.id, _type: 'galleryImage', title: item.title, placement: item.placement, image: imageValue(asset, item.alt, 'Illustrative stock photography'), caption: 'Illustrative stock photography', orderRank: galleryRanks[order], order, hidden: false})
 }
 
 console.log('Sanity migration complete. No blog posts were created because the source blog is empty.')
