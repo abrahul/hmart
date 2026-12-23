@@ -1,6 +1,7 @@
 export type CmsImage = {url?: string; alt?: string; credit?: string; width?: number; height?: number}
 export type SiteSettings = {
   theme?: string | null;
+  design?: string | null;
   businessName: string; logo?: CmsImage; phone: string; phoneHref: string; whatsapp: string;
   email: string; socialLinks?: {label: string; url: string}[]
 }

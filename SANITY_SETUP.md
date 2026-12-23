@@ -49,7 +49,11 @@ Products, services, videos and gallery images are ordered by dragging them up or
 
 ### Choose a website theme
 
+**Site settings > Website design** controls layout, typography, spacing, buttons and card shapes. Choose **HMART Signature** (the existing design), **Minimal Studio**, **Industrial Bold**, **Editorial**, or **Soft Contemporary** using the illustrated preview cards. The home hero and category layouts change, while typography and component treatments apply across the public pages. Mobile layouts adapt automatically. Existing settings without a design retain HMART Signature.
+
 Open **Site settings > Website theme**. Choose a palette from the dropdown or click one of the visual preview cards, then click **Publish**. The palette applies to all public pages, including navigation, buttons, backgrounds, product cards, contact forms and the footer. Photos, logos, content and page layouts stay the same.
+
+Design and color are independent: 5 designs × 10 palettes give 50 combinations. Publish Site settings to apply both. The existing `siteSettings` webhook handles design changes too; no new webhook, content migration or reseeding is required.
 
 The 10 themes are **Heritage** (the original look), **Ocean Blue**, **Forest Green**, **Sandstone**, **Graphite**, **Clay & Copper**, **Coastal Teal**, **Burgundy**, **Indigo**, and **Olive & Gold**. Existing documents without a theme use Heritage; no content migration or reseeding is needed. Selecting a theme saves a draft until you publish. This changes the website palette, not the Studio interface.
 
@@ -103,6 +107,8 @@ npm run verify:site
 It checks all seven routes at 1440px and 390px, horizontal overflow, mobile navigation, material filtering, product-to-enquiry prefill and WhatsApp message review.
 
 Run `npm run verify:themes` against the same started server to check all 10 palettes on desktop and mobile, default handling, key text contrast pairs, inherited button/footer colors and horizontal overflow. This test applies palettes locally in the browser; it does not publish or modify CMS content.
+
+Run `npm run verify:designs` to check the five designs across the public routes at desktop, tablet and mobile sizes, their distinct hero layouts, mobile navigation and all 50 design/palette combinations. Screenshots are saved under `.next/verification/designs`. These checks also leave CMS content unchanged.
 
 ## 8. Free-plan limits to monitor
 

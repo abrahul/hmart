@@ -1,11 +1,21 @@
 import {defineField, defineType} from 'sanity'
 import {defaultThemeId, websiteThemes} from '../../lib/themes'
 import {ThemeInput} from '../components/ThemeInput'
+import {defaultDesignId, websiteDesigns} from '../../lib/designs'
+import {DesignInput} from '../components/DesignInput'
 
 export const siteSettings = defineType({
   name: 'siteSettings', title: 'Site settings', type: 'document',
   description: 'The single source for HMART website theme, contact details, logo and social links.',
   fields: [
+    defineField({
+      name: 'design', title: 'Website design', type: 'string',
+      description: 'Choose the layout, typography, spacing and card style. Color palettes are selected separately below.',
+      initialValue: defaultDesignId,
+      options: {list: websiteDesigns.map(design => ({title: design.name, value: design.id}))},
+      components: {input: DesignInput},
+      validation: (r) => r.custom(value => !value || websiteDesigns.some(design => design.id === value) || 'Choose one of the available website designs.'),
+    }),
     defineField({
       name: 'theme', title: 'Website theme', type: 'string',
       description: 'Choose one of 10 coordinated website palettes. Heritage is the original HMART look.',

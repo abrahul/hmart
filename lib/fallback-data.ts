@@ -1,6 +1,7 @@
 import {additionalHomeCategories, company, constructionProducts, roofingProducts, services, site, videos} from '@/content/site-content.mjs'
 import type {CmsImage, PageContent, Product, Service, SiteData, WebsiteVideo} from './types'
 import {defaultThemeId} from './themes'
+import {defaultDesignId} from './designs'
 
 export {additionalHomeCategories, company, videos}
 
@@ -50,7 +51,7 @@ const pages: Record<string, PageContent> = {
 }
 
 export const fallbackData: SiteData = {
-  settings: {theme: defaultThemeId, businessName: site.name, phone: site.phone, phoneHref: site.phoneHref, whatsapp: site.whatsapp, email: site.email, socialLinks: site.socialLinks},
+  settings: {theme: defaultThemeId, design: defaultDesignId, businessName: site.name, phone: site.phone, phoneHref: site.phoneHref, whatsapp: site.whatsapp, email: site.email, socialLinks: site.socialLinks},
   pages, roofing, construction, services: serviceItems, videos: videoItems,
   gallery: [
     {_id: 'gallery-home-support', title: 'Construction work placeholder', placement: 'Home', caption: 'Temporary gallery placeholder for construction work.', order: 0, image: {url: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=82', alt: 'Illustrative construction work', credit: 'Temporary stock placeholder'}},
