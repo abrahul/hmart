@@ -2,9 +2,11 @@ import {Footer} from '@/components/Footer'
 import {Header} from '@/components/Header'
 import {Reveal} from '@/components/Reveal'
 import {getSiteData} from '@/lib/sanity'
+import {getThemeStyle, getWebsiteTheme} from '@/lib/themes'
 
 export default async function SiteLayout({children}: {children: React.ReactNode}) {
   const {settings} = await getSiteData()
+  const theme = getWebsiteTheme(settings.theme)
   const structuredData = {'@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: settings.businessName, url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hmartbs.com', telephone: settings.phone, email: settings.email, description: 'HMART Building Solutions is based in Kerala.'}
-  return <><Header settings={settings} />{children}<Footer settings={settings} /><Reveal /><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData)}} /></>
+  return <div className="site-shell" data-site-theme={theme.id} style={getThemeStyle(theme)}><Header settings={settings} />{children}<Footer settings={settings} /><Reveal /><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData)}} /></div>
 }

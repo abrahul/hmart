@@ -47,6 +47,14 @@ To publish a change:
 
 Products, services, videos and gallery images are ordered by dragging them up or down in their Studio lists. Page sections can also be reordered by dragging them in their array.
 
+### Choose a website theme
+
+Open **Site settings > Website theme**. Choose a palette from the dropdown or click one of the visual preview cards, then click **Publish**. The palette applies to all public pages, including navigation, buttons, backgrounds, product cards, contact forms and the footer. Photos, logos, content and page layouts stay the same.
+
+The 10 themes are **Heritage** (the original look), **Ocean Blue**, **Forest Green**, **Sandstone**, **Graphite**, **Clay & Copper**, **Coastal Teal**, **Burgundy**, **Indigo**, and **Olive & Gold**. Existing documents without a theme use Heritage; no content migration or reseeding is needed. Selecting a theme saves a draft until you publish. This changes the website palette, not the Studio interface.
+
+The existing `siteSettings` webhook refreshes the theme after publishing. Without the webhook, the cached website refreshes within the existing one-hour cache window; reload the website after it refreshes to see the change. Deploy this code first so the new field and website styles are available.
+
 To add a video, open **Videos**, create a document, paste its YouTube URL, choose **Roofing Materials**, **Construction Materials** or **Gallery**, and publish. Return to the Videos list and drag it into the desired position. Gallery videos and photos each use the order of their corresponding Studio list. The site accepts standard YouTube watch, share, Shorts and embed URLs. Videos use privacy-enhanced YouTube embeds and never autoplay.
 
 ## 5. Make published edits refresh the website
@@ -93,6 +101,8 @@ npm run verify:site
 ```
 
 It checks all seven routes at 1440px and 390px, horizontal overflow, mobile navigation, material filtering, product-to-enquiry prefill and WhatsApp message review.
+
+Run `npm run verify:themes` against the same started server to check all 10 palettes on desktop and mobile, default handling, key text contrast pairs, inherited button/footer colors and horizontal overflow. This test applies palettes locally in the browser; it does not publish or modify CMS content.
 
 ## 8. Free-plan limits to monitor
 

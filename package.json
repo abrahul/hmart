@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run build",
     "verify:site": "node scripts/verify-site.mjs",
+    "verify:themes": "node --import tsx scripts/verify-themes.ts",
     "studio": "sanity dev",
     "studio:deploy": "sanity deploy",
     "sanity:seed": "node --env-file=.env.local --import tsx scripts/seed-sanity.ts",
